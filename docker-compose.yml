@@ -40,7 +40,7 @@ services:
       args:
         NODE_BUILD_IMAGE: ${NODE_BUILD_IMAGE:-dhi.io/node:26-dev}
         NODE_RUNTIME_IMAGE: ${NODE_RUNTIME_IMAGE:-dhi.io/node:26}
-    image: trainwithshubham/devboard-frontend:${IMAGE_TAG:-latest}
+    image: learndockerbishnu/devboard-frontend:${IMAGE_TAG:-latest}
     depends_on:
       - backend
 

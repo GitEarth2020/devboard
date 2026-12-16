@@ -10,21 +10,20 @@ jobs:
   build-and-push1:
     runs-on: ubuntu-latest
     steps:
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v2
-      
+    
     - name: Checkout code
       uses: actions/checkout@v7
 
     - name: Log in to Docker Hub
-      uses: docker/login-action@v4
+      uses: docker/login-action@v3
       with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
     - name: Docker Build and Push
-      uses: docker/build-push-action@v7
+      uses: docker/build-push-action@v6
       with: 
+        context: ./frontend
         push: true
         tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-fe-master:latest
           
